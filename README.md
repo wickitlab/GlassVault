@@ -81,7 +81,7 @@ Once it is running:
 - GraphQL: `http://localhost:4000/graphql` (introspection is enabled)
 - Health: `http://localhost:4000/health`
 
-`npm start` runs the API without file watching, and `npm run build` runs the TypeScript compiler.
+`npm start` runs the API without file watching, and `npm run build` runs the TypeScript compiler, which type-checks and emits to `dist/`. Both `npm run dev` and `npm start` execute the TypeScript sources through `tsx`, so the API never runs from `dist/`.
 
 ## Environment variables
 
