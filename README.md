@@ -118,7 +118,7 @@ The server reads these from the process environment; it has no `.env` loader, so
 
 - React + Vite single-page app with login, dashboard, projects, documents, files, search, API keys, settings and admin pages
 - `docker-compose.yml` (api and nginx services) and `config/nginx.conf`
-- CI: TypeScript typecheck, client build and lint, and `npm audit` (`ci.yml`), and CodeQL scanning (`security.yml`)
+- CI: TypeScript typecheck and `npm audit` (`ci.yml`) and CodeQL scanning (`security.yml`)
 
 ## API endpoints
 
