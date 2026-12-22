@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
@@ -45,6 +45,7 @@ jobs:
             ref: ${{ github.event.pull_request.head.sha }}
     env:
       GLASSVAULT_TELEMETRY: "0"
+      GQL: "{ projects { id name documents { id title } } }"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,7 +53,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
 
       - run: npm ci
 
@@ -82,6 +83,7 @@ jobs:
             r = await call('PATCH', '/api/preferences', A, '{"notifications":{"digest":"weekly"}}'); ok('preferences are merged', r.s === 200 && r.d.data.notifications.digest === 'weekly' && r.d.data.notifications.email === true, r.s);
             r = await call('PATCH', '/api/preferences', A, '{"__proto__":{"seen":1},"constructor":{"prototype":{"seen":2}}}'); ok('a __proto__ key is accepted as before', r.s === 200, r.s + ' ' + JSON.stringify(r.d.data).slice(0, 160));
             r = await call('POST', '/graphql', A, '{"query":"{ __schema { queryType { fields { name } } } }"}'); ok('GraphQL lists its queries', r.s === 200 && r.d.data.__schema.queryType.fields.length > 0, r.s + ' ' + (r.d.data ? r.d.data.__schema.queryType.fields.map((f) => f.name).join(',') : JSON.stringify(r.d)));
+            r = await call('POST', '/graphql', A, JSON.stringify({ query: process.env.GQL })); ok('GraphQL answers with data', r.s === 200 && !r.d.errors, r.s + ' ' + JSON.stringify(r.d).slice(0, 140));
             r = await call('POST', '/graphql', A, '{"query":"{ nothingLikeThis }"}'); ok('GraphQL refuses an unknown field', r.s === 400, r.s);
             r = await call('POST', '/graphql', json, '{"query":"{ __typename }"}'); ok('GraphQL without a log-in is refused', r.s === 401, r.s);
             for (const p of ['/api/admin/audit-log', '/api/admin/audit-log/export', '/api/keys', '/api/files', '/debug/health-detail']) { r = await call('GET', p, { authorization: A.authorization }); ok('GET ' + p, r.s === 200, r.s); }
@@ -138,7 +140,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
 
       - run: npm install --package-lock-only
 
