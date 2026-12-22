@@ -32,6 +32,27 @@ jobs:
         run: npx tsc --noEmit --skipLibCheck
         continue-on-error: true
 
+  client:
+    name: Client Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm run lint
+
   security:
     name: Security Scan
     runs-on: ubuntu-latest
@@ -52,7 +73,7 @@ jobs:
 
   automerge:
     name: Auto-merge Dependabot patch updates
-    needs: [quality, security]
+    needs: [quality, client, security]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
