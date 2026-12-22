@@ -14,6 +14,8 @@ including the intentional vulnerabilities.
 - Package license declared in the manifest
 - Routine dependency bumps across the backend and `client/` (React Router, TypeScript, GraphQL,
   better-sqlite3, and others)
+- Packages with published advisories moved to their fixed versions in both lock files
+- Node.js 22 is required: `better-sqlite3` 13 crashes on Node.js 20
 
 ### Added
 

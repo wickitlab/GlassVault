@@ -29,7 +29,7 @@ Built with Node.js, TypeScript, Express 5, Apollo Server 5 (GraphQL) and SQLite,
 
 | Layer | Technology |
 | --- | --- |
-| Runtime | Node.js 20, TypeScript (run with `tsx`) |
+| Runtime | Node.js 22, TypeScript (run with `tsx`) |
 | REST | Express 5 |
 | GraphQL | Apollo Server 5 (`@apollo/server`, `@as-integrations/express5`) |
 | Database | SQLite via `better-sqlite3` |
@@ -39,7 +39,7 @@ Built with Node.js, TypeScript, Express 5, Apollo Server 5 (GraphQL) and SQLite,
 
 ## Prerequisites
 
-- Node.js 20 (see `.nvmrc`) and npm
+- Node.js 22 (see `.nvmrc`) and npm
 - A local machine or isolated sandbox you are happy to see compromised
 
 ## Getting started
