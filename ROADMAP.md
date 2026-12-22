@@ -14,7 +14,7 @@ scoring smoke test with GlassVault.tools).
 
 No new features without the maintainer's go.
 
-- [ ] **Triage the 11 open Dependabot alerts**: confirm each one sits in a build/tooling dependency and not in the catalogued VULN set, so an unintentional weakness is never mistaken for an intentional one. Done when: every open alert has a one-line disposition (patch, or "intentional, leave") recorded in the PR that resolves it.
+- [x] **Triage the 11 open Dependabot alerts**: confirm each one sits in a build/tooling dependency and not in the catalogued VULN set, so an unintentional weakness is never mistaken for an intentional one. Done when: every open alert has a one-line disposition (patch, or "intentional, leave") recorded in the PR that resolves it. (#5)
 - [ ] **Keep CI green**: watch `ci.yml` (`tsc --noEmit`, `npm audit`, both currently non-blocking) and `security.yml`. Done when: the last 5 runs on `main` are green.
 - [ ] **Keep Dependabot patched**: merge routine dependency-bump PRs once their own CI passes, except where the bump would remove or defang a catalogued VULN. Done when: 0 open Dependabot alerts outside the ones marked intentional.
 
