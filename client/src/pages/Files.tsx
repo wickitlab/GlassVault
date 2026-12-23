@@ -1,7 +1,7 @@
 import { useToast } from "../components/Toast";
 import React, { useEffect, useState } from "react";
 import api from "../services/api";
-import { Upload, FileText, Trash2 } from "lucide-react";
+import { Upload, FileText } from "lucide-react";
 
 export default function Files() {
   const [files, setFiles] = useState<any[]>([]);

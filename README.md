@@ -118,7 +118,7 @@ The server reads these from the process environment; it has no `.env` loader, so
 
 - React + Vite single-page app with login, dashboard, projects, documents, files, search, API keys, settings and admin pages
 - `docker-compose.yml` (api and nginx services) and `config/nginx.conf`
-- CI: TypeScript typecheck and `npm audit` (`ci.yml`) and CodeQL scanning (`security.yml`)
+- CI: TypeScript typecheck, client build, server start check and `npm audit` (`ci.yml`), and CodeQL scanning (`security.yml`)
 
 ## API endpoints
 
@@ -162,7 +162,7 @@ The twelve labelled weaknesses are described where known in [ARCHITECTURE.md](AR
 - A smoke test of the full evaluation scenario with the separate GlassVault toolkit
 - Document classification is only partially implemented
 - A deterministic seed, so tenants are reproducible across runs
-- Blocking CI: `tsc --noEmit` and `npm audit` currently do not fail the build
+- Blocking CI: `npm audit` currently does not fail the build
 - A `Dockerfile`: `docker-compose.yml` builds from the repo root, but the repo does not contain one
 
 The project is a portfolio asset kept deliberately frozen; new features need the maintainer's go-ahead.

@@ -1,7 +1,7 @@
 import { useToast } from "../components/Toast";
 import React, { useEffect, useState } from "react";
 import api from "../services/api";
-import { Key, Plus, Trash2, Copy, Eye, EyeOff } from "lucide-react";
+import { Key, Plus, Trash2, Copy } from "lucide-react";
 
 export default function ApiKeys() {
   const [keys, setKeys] = useState<any[]>([]);

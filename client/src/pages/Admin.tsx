@@ -1,13 +1,12 @@
 import { useToast } from "../components/Toast";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../services/api";
-import { Users, Shield, Eye, Download } from "lucide-react";
+import { Eye, Download } from "lucide-react";
 
 export function UserManagement() {
   const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
-  const [viewAsId, setViewAsId] = useState("");
 
   useEffect(() => {
     loadUsers();
