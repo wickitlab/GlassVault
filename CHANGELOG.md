@@ -16,6 +16,12 @@ including the intentional vulnerabilities.
   better-sqlite3, and others)
 - Packages with published advisories moved to their fixed versions in both lock files
 - Node.js 22 is required: `better-sqlite3` 13 crashes on Node.js 20
+- CI builds the client, starts the server with it, and fails on a type error
+
+### Fixed
+
+- `npm run build` in `client/` completes again (unused names and type imports)
+- The server starts when `client/dist/` exists: the page fallback uses an Express 5 route
 
 ### Added
 

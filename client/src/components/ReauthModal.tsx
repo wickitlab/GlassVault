@@ -25,9 +25,6 @@ export default function ReauthModal({ open, onClose, onSuccess, classification }
       const token = localStorage.getItem("gv_token");
       if (!token) throw new Error("Session expired");
 
-      // Decode the JWT to get user info
-      const payload = JSON.parse(atob(token.split(".")[1]));
-
       const res = await fetch("http://localhost:4000/api/auth/verify-password", {
         method: "POST",
         headers: {

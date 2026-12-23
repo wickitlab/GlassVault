@@ -1,4 +1,4 @@
-import React, { useState, useEffect, createContext, useContext, useCallback, ReactNode } from "react";
+import { useState, createContext, useContext, useCallback, type ReactNode } from "react";
 import { X, CheckCircle, AlertTriangle, Info, XCircle } from "lucide-react";
 
 type ToastType = "success" | "error" | "warning" | "info";

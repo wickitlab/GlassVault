@@ -100,7 +100,7 @@ router.get("/download/:filename", (req: AuthRequest, res: Response) => {
     return;
   }
 
-  const requestedFile = req.params.filename;
+  const requestedFile = req.params.filename as string;
 
   // Construct the file path
   const filePath = path.join(UPLOAD_DIR, requestedFile);

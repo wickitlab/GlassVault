@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  GLASSVAULT_TELEMETRY: "0"
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -30,7 +33,6 @@ jobs:
 
       - name: TypeScript typecheck
         run: npx tsc --noEmit --skipLibCheck
-        continue-on-error: true
 
   security:
     name: Security Scan
@@ -50,9 +52,38 @@ jobs:
         run: npm audit --audit-level=high
         continue-on-error: true
 
+  client:
+    name: Client build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+
+      - name: Build the client
+        working-directory: client
+        run: |
+          npm ci
+          npm run build
+
+      - run: npm ci
+
+      - name: Start the server with the built client
+        run: |
+          npm start &
+          for _ in $(seq 1 30); do curl -sf http://localhost:4000/health && break; sleep 1; done
+          curl -sf http://localhost:4000/ | grep -q 'id="root"'
+          curl -sf http://localhost:4000/documents | grep -q 'id="root"'
+
   automerge:
     name: Auto-merge Dependabot patch updates
-    needs: [quality, security]
+    needs: [quality, security, client]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:

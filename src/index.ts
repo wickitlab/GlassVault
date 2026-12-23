@@ -124,8 +124,9 @@ async function main() {
 
   // SPA fallback - serve index.html for client-side routing
   if (fs.existsSync(clientDist)) {
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(clientDist, "index.html"));
+    // Express 5 needs a name on the wildcard; the braces make it match "/" too.
+    app.get("/{*path}", (_req, res) => {
+      res.sendFile("index.html", { root: clientDist });
     });
   }
 

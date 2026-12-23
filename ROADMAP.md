@@ -15,7 +15,7 @@ scoring smoke test with GlassVault.tools).
 No new features without the maintainer's go.
 
 - [x] **Triage the 11 open Dependabot alerts**: confirm each one sits in a build/tooling dependency and not in the catalogued VULN set, so an unintentional weakness is never mistaken for an intentional one. Done when: every open alert has a one-line disposition (patch, or "intentional, leave") recorded in the PR that resolves it. (#5)
-- [ ] **Keep CI green**: watch `ci.yml` (`tsc --noEmit`, `npm audit`, both currently non-blocking) and `security.yml`. Done when: the last 5 runs on `main` are green.
+- [ ] **Keep CI green**: watch `ci.yml` (`tsc --noEmit`, the client build, and `npm audit`, which is currently non-blocking) and `security.yml`. Done when: the last 5 runs on `main` are green.
 - [ ] **Keep Dependabot patched**: merge routine dependency-bump PRs once their own CI passes, except where the bump would remove or defang a catalogued VULN. Done when: 0 open Dependabot alerts outside the ones marked intentional.
 
 ## Next
@@ -27,7 +27,7 @@ No new features without the maintainer's go.
 
 - Finish document classification (`src/lib/document-classification.ts` is partially implemented).
 - Deterministic seed so `npm run seed` produces reproducible tenants across runs.
-- CI hardening: make `tsc --noEmit` and tests blocking, keep `npm audit` non-blocking (the vulns are the product).
+- CI hardening: make tests blocking, keep `npm audit` non-blocking (the vulns are the product).
 - Additional VULN-XXX entries beyond the current 12.
 - Time-travel debug mode replaying an attack from the audit log.
 
