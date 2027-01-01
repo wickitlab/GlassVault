@@ -21,7 +21,7 @@
     "graphql": "^16.15.0",
     "jsonwebtoken": "^9.0.3",
     "lodash": "^4.18.1",
-    "qs": "^6.17.1",
+    "qs": "^6.17.2",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
@@ -29,9 +29,9 @@
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.1",
     "@types/jsonwebtoken": "^9.0.9",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/uuid": "^11.0.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.18",
     "typescript": "^7.0.2"
   },
   "overrides": {
